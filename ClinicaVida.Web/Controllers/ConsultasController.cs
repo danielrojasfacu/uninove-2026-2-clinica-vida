@@ -80,7 +80,13 @@ public class ConsultasController(ClinicaContext context) : Controller
         if (!await context.Pacientes.AnyAsync(p => p.Id == consulta.PacienteId)) ModelState.AddModelError("PacienteId", "Selecione um paciente válido.");
         if (!ModelState.IsValid) { await CarregarEtapa2(medicoId.Value); return View(consulta); }
         context.Consultas.Add(consulta);
-        await context.SaveChangesAsync();
+        try { await context.SaveChangesAsync(); }
+        catch (DbUpdateException ex) when (ex.InnerException is MySqlConnector.MySqlException { Number: 1062 })
+        {
+            ModelState.AddModelError("Horario", "Este horário já está ocupado.");
+            await CarregarEtapa2(medicoId.Value);
+            return View(consulta);
+        }
         HttpContext.Session.Remove(ChaveEspecialidade);
         HttpContext.Session.Remove(ChaveMedico);
         TempData["Sucesso"] = "Consulta agendada com sucesso.";
