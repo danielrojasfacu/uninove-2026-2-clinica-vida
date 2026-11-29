@@ -129,6 +129,36 @@ namespace ClinicaVida.Web.Migrations
                     b.HasIndex("EspecialidadeId");
 
                     b.ToTable("Medicos");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Crm = "SP-100234",
+                            EspecialidadeId = 1,
+                            Nome = "Dra. Helena Braga"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Crm = "SP-118907",
+                            EspecialidadeId = 2,
+                            Nome = "Dr. Paulo Nakano"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Crm = "SP-127450",
+                            EspecialidadeId = 3,
+                            Nome = "Dra. Renata Vasques"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Crm = "SP-133098",
+                            EspecialidadeId = 4,
+                            Nome = "Dr. Caio Bertoldi"
+                        });
                 });
 
             modelBuilder.Entity("ClinicaVida.Web.Models.Paciente", b =>

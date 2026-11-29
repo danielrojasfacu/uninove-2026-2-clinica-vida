@@ -1,58 +1,82 @@
+using ClinicaVida.Web.Data;
 using ClinicaVida.Web.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.EntityFrameworkCore;
+
 namespace ClinicaVida.Web.Controllers;
-public class ConsultasController : Controller
+
+public class ConsultasController(ClinicaContext context) : Controller
 {
+    private const string ChaveEspecialidade = "AgendamentoEspecialidadeId";
+    private const string ChaveMedico = "AgendamentoMedicoId";
+    private const string CookieUnidade = "unidade-preferida";
+    private static readonly string[] Unidades = ["Tatuapé", "Santana", "Vila Mariana"];
+
     [HttpGet]
-    public IActionResult Agendar()
+    public async Task<IActionResult> Agendar(int? especialidadeId)
     {
-        CarregarListas();
+        ViewBag.Especialidades = new SelectList(await context.Especialidades.OrderBy(e => e.Nome).ToListAsync(), "Id", "Nome", especialidadeId);
+        ViewBag.Medicos = new SelectList(await context.Medicos.Where(m => especialidadeId == null || m.EspecialidadeId == especialidadeId).OrderBy(m => m.Nome).ToListAsync(), "Id", "Nome");
+        ViewBag.Unidades = new SelectList(Unidades, Request.Cookies[CookieUnidade]);
+        return View();
+    }
+
+    [HttpPost, ValidateAntiForgeryToken]
+    public async Task<IActionResult> Agendar(int especialidadeId, int medicoId, string? unidade)
+    {
+        var medico = await context.Medicos.FindAsync(medicoId);
+        if (medico is null || (especialidadeId != 0 && medico.EspecialidadeId != especialidadeId) || !Unidades.Contains(unidade))
+        {
+            TempData["Aviso"] = "Selecione um médico e uma unidade válidos.";
+            return RedirectToAction(nameof(Agendar), new { especialidadeId });
+        }
+        HttpContext.Session.SetInt32(ChaveEspecialidade, medico.EspecialidadeId);
+        HttpContext.Session.SetInt32(ChaveMedico, medico.Id);
+        Response.Cookies.Append(CookieUnidade, unidade!, new CookieOptions { Expires = DateTimeOffset.UtcNow.AddDays(30), HttpOnly = true, Secure = true, SameSite = SameSiteMode.Lax, IsEssential = true });
+        return RedirectToAction(nameof(AgendarHorario));
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> AgendarHorario()
+    {
+        var medicoId = HttpContext.Session.GetInt32(ChaveMedico);
+        if (medicoId is null) { TempData["Aviso"] = "Comece pela escolha do médico."; return RedirectToAction(nameof(Agendar)); }
+        await CarregarEtapa2(medicoId.Value);
         return View(new Consulta { Data = DateTime.Today });
     }
-    [HttpPost]
-    [ValidateAntiForgeryToken]
-    public IActionResult Agendar(Consulta consulta)
+
+    [HttpPost, ValidateAntiForgeryToken]
+    public async Task<IActionResult> AgendarHorario(Consulta consulta)
     {
-        foreach (var (campo, mensagem) in new[]
-        {
-            ("PacienteId", "Selecione o paciente."),
-            ("MedicoId", "Selecione o médico."),
-            ("Data", "Informe a data da consulta."),
-            ("Horario", "Informe o horário da consulta.")
-        })
-        {
-            if (string.IsNullOrWhiteSpace(Request.Form[campo]))
-            {
-                ModelState.Remove(campo);
-                ModelState.AddModelError(campo, mensagem);
-            }
-        }
+        var medicoId = HttpContext.Session.GetInt32(ChaveMedico);
+        if (medicoId is null) { TempData["Aviso"] = "Sua sessão expirou. Comece de novo."; return RedirectToAction(nameof(Agendar)); }
+        consulta.MedicoId = medicoId.Value;
+        ModelState.Remove(nameof(Consulta.MedicoId));
         if (consulta.Data.Date <= DateTime.Today) ModelState.AddModelError("Data", "A consulta precisa ser em uma data futura.");
         if (consulta.Horario < TimeSpan.FromHours(7) || consulta.Horario >= TimeSpan.FromHours(19)) ModelState.AddModelError("Horario", "A Clínica Vida+ atende das 07h às 19h.");
-        if (!ClinicaEmMemoria.Pacientes.Any(p => p.Id == consulta.PacienteId)) ModelState.AddModelError("PacienteId", "Selecione um paciente válido.");
-        if (!ClinicaEmMemoria.Medicos.Any(m => m.Id == consulta.MedicoId)) ModelState.AddModelError("MedicoId", "Selecione um médico válido.");
-        if (!ModelState.IsValid)
-        {
-            CarregarListas();
-            return View(consulta);
-        }
-        consulta.Id = ClinicaEmMemoria.Consultas.Count + 1;
-        ClinicaEmMemoria.Consultas.Add(consulta);
+        if (!await context.Pacientes.AnyAsync(p => p.Id == consulta.PacienteId)) ModelState.AddModelError("PacienteId", "Selecione um paciente válido.");
+        if (!ModelState.IsValid) { await CarregarEtapa2(medicoId.Value); return View(consulta); }
+        context.Consultas.Add(consulta);
+        await context.SaveChangesAsync();
+        HttpContext.Session.Remove(ChaveEspecialidade);
+        HttpContext.Session.Remove(ChaveMedico);
+        TempData["Sucesso"] = "Consulta agendada com sucesso.";
         return RedirectToAction(nameof(Confirmacao), new { id = consulta.Id });
     }
-    [HttpGet]
-    public IActionResult Confirmacao(int id)
+
+    public async Task<IActionResult> Confirmacao(int id)
     {
-        var consulta = ClinicaEmMemoria.Consultas.FirstOrDefault(c => c.Id == id);
+        var consulta = await context.Consultas.FirstOrDefaultAsync(c => c.Id == id);
         if (consulta is null) return NotFound();
-        ViewBag.NomePaciente = ClinicaEmMemoria.Pacientes.First(p => p.Id == consulta.PacienteId).Nome;
-        ViewBag.NomeMedico = ClinicaEmMemoria.Medicos.First(m => m.Id == consulta.MedicoId).Nome;
+        ViewBag.PacienteNome = (await context.Pacientes.FindAsync(consulta.PacienteId))?.Nome;
+        ViewBag.MedicoNome = (await context.Medicos.FindAsync(consulta.MedicoId))?.Nome;
         return View(consulta);
     }
-    private void CarregarListas()
+
+    private async Task CarregarEtapa2(int medicoId)
     {
-        ViewBag.Pacientes = new SelectList(ClinicaEmMemoria.Pacientes, "Id", "Nome");
-        ViewBag.Medicos = new SelectList(ClinicaEmMemoria.Medicos, "Id", "Nome");
+        ViewBag.MedicoNome = (await context.Medicos.FindAsync(medicoId))?.Nome;
+        ViewBag.Pacientes = new SelectList(await context.Pacientes.OrderBy(p => p.Nome).ToListAsync(), "Id", "Nome");
     }
 }

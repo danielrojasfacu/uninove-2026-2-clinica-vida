@@ -1,13 +1,11 @@
-@model ClinicaVida.Web.Models.Consulta
-@{ ViewData["Title"] = "Agendar consulta"; }
-<h1>Agendar consulta</h1>
-<form asp-controller="Consultas" asp-action="Agendar" method="post">
-  <div asp-validation-summary="ModelOnly" class="erro-resumo"></div>
-  <label asp-for="PacienteId"></label><select asp-for="PacienteId" asp-items="ViewBag.Pacientes"><option value="">Selecione o paciente</option></select><span asp-validation-for="PacienteId" class="erro-campo"></span>
-  <label asp-for="MedicoId"></label><select asp-for="MedicoId" asp-items="ViewBag.Medicos"><option value="">Selecione o médico</option></select><span asp-validation-for="MedicoId" class="erro-campo"></span>
-  <label asp-for="Data"></label><input asp-for="Data" /><span asp-validation-for="Data" class="erro-campo"></span>
-  <label asp-for="Horario"></label><input asp-for="Horario" /><span asp-validation-for="Horario" class="erro-campo"></span>
-  <label asp-for="Observacoes"></label><textarea asp-for="Observacoes" rows="3"></textarea><span asp-validation-for="Observacoes" class="erro-campo"></span>
-  <button type="submit">Confirmar agendamento</button>
+@{ ViewData["Title"] = "Agendar consulta, etapa 1 de 2"; }
+<h1>Agendar consulta</h1><p>Etapa 1 de 2: especialidade, médico e unidade.</p>
+@if (TempData["Aviso"] != null) { <p class="alerta-aviso">@TempData["Aviso"]</p> }
+<label for="especialidadeId">Especialidade</label>
+<select id="especialidadeId" asp-items="ViewBag.Especialidades" onchange="location.href='/Consultas/Agendar?especialidadeId='+this.value"><option value="">Todas as especialidades</option></select>
+<form asp-action="Agendar" method="post">
+    <input type="hidden" name="especialidadeId" value="@Context.Request.Query["especialidadeId"]" />
+    <label for="medicoId">Médico</label><select id="medicoId" name="medicoId" asp-items="ViewBag.Medicos"><option value="">Selecione o médico</option></select>
+    <label for="unidade">Unidade da clínica</label><select id="unidade" name="unidade" asp-items="ViewBag.Unidades"></select>
+    <button type="submit">Continuar para data e horário</button>
 </form>
-@section Scripts { <partial name="_ValidationScriptsPartial" /> }
