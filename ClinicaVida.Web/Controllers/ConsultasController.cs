@@ -14,6 +14,20 @@ public class ConsultasController : Controller
     [ValidateAntiForgeryToken]
     public IActionResult Agendar(Consulta consulta)
     {
+        foreach (var (campo, mensagem) in new[]
+        {
+            ("PacienteId", "Selecione o paciente."),
+            ("MedicoId", "Selecione o médico."),
+            ("Data", "Informe a data da consulta."),
+            ("Horario", "Informe o horário da consulta.")
+        })
+        {
+            if (string.IsNullOrWhiteSpace(Request.Form[campo]))
+            {
+                ModelState.Remove(campo);
+                ModelState.AddModelError(campo, mensagem);
+            }
+        }
         if (consulta.Data.Date <= DateTime.Today) ModelState.AddModelError("Data", "A consulta precisa ser em uma data futura.");
         if (consulta.Horario < TimeSpan.FromHours(7) || consulta.Horario >= TimeSpan.FromHours(19)) ModelState.AddModelError("Horario", "A Clínica Vida+ atende das 07h às 19h.");
         if (!ClinicaEmMemoria.Pacientes.Any(p => p.Id == consulta.PacienteId)) ModelState.AddModelError("PacienteId", "Selecione um paciente válido.");
