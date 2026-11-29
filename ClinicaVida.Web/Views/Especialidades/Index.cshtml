@@ -1,7 +1,9 @@
-@{ ViewData["Title"] = "Especialidades"; }
-<h1>@ViewData["Titulo"]</h1>
+@model IEnumerable<Especialidade>
+@{ ViewData["Title"] = "Especialidades"; var contagem = (Dictionary<int, int>)ViewBag.MedicosPorEspecialidade; }
+<h1>Especialidades da Clínica Vida+</h1>
 <ul>
-    <li><a href="/Especialidades/Details/1?nome=Cardiologia">Cardiologia</a></li>
-    <li><a href="/Especialidades/Details/2?nome=Pediatria">Pediatria</a></li>
-    <li><a href="/Especialidades/Details/3?nome=Dermatologia">Dermatologia</a></li>
+@foreach (var especialidade in Model)
+{
+    <li><a href="/Medicos?especialidadeId=@especialidade.Id">@especialidade.Nome</a> (@contagem[especialidade.Id] médico(s))</li>
+}
 </ul>
