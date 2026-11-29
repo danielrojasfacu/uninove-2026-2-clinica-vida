@@ -32,7 +32,8 @@ public class ConsultasApiController(ClinicaContext context) : ControllerBase
         if (dto.Data == default) return BadRequest("Informe a data.");
         var consulta = new Consulta { PacienteId = dto.PacienteId, MedicoId = dto.MedicoId, Data = dto.Data.Date, Horario = horario, Observacoes = dto.Observacoes };
         context.Consultas.Add(consulta);
-        await context.SaveChangesAsync();
+        try { await context.SaveChangesAsync(); }
+        catch (DbUpdateException ex) when (ex.InnerException is MySqlConnector.MySqlException { Number: 1062 }) { return Conflict("Este horário já está ocupado."); }
         return CreatedAtAction(nameof(GetConsulta), new { id = consulta.Id }, ParaResposta(consulta));
     }
     [HttpPut("{id:int}")]
@@ -43,7 +44,8 @@ public class ConsultasApiController(ClinicaContext context) : ControllerBase
         if (!TimeSpan.TryParse(dto.Horario, out var horario) || horario < TimeSpan.FromHours(7) || horario >= TimeSpan.FromHours(19) || dto.Data == default) return BadRequest("Data ou horário inválido.");
         if (!await context.Pacientes.AnyAsync(p => p.Id == dto.PacienteId) || !await context.Medicos.AnyAsync(m => m.Id == dto.MedicoId)) return BadRequest("Paciente ou médico inexistente.");
         consulta.PacienteId = dto.PacienteId; consulta.MedicoId = dto.MedicoId; consulta.Data = dto.Data.Date; consulta.Horario = horario; consulta.Observacoes = dto.Observacoes;
-        await context.SaveChangesAsync();
+        try { await context.SaveChangesAsync(); }
+        catch (DbUpdateException ex) when (ex.InnerException is MySqlConnector.MySqlException { Number: 1062 }) { return Conflict("Este horário já está ocupado."); }
         return NoContent();
     }
     [HttpDelete("{id:int}")]
