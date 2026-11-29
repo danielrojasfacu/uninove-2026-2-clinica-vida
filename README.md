@@ -41,6 +41,8 @@ Os endpoints exigem autenticação. Sem cookie válido, retornam 401.
 
 ## Publicação
 
+Aplicação publicada: https://probable-waddle-775j6rxjvjjp2rqgj-8080.app.github.dev
+
 Para executar com Docker, crie um arquivo `.env` local com as variáveis
 `MYSQL_ROOT_PASSWORD`, `MYSQL_PASSWORD`, `CONNECTION_STRING` e
 `SEED_RECEPCAO_SENHA`. A connection string deve usar `server=db`, banco
@@ -48,3 +50,17 @@ Para executar com Docker, crie um arquivo `.env` local com as variáveis
 Execute `docker compose up --build`. Para Codespaces, abra a branch de deploy,
 crie o `.env` no ambiente, inicie o Compose e torne a porta 8080 pública.
 A URL só responde enquanto o Codespace e os contêineres estão ativos.
+
+- [x] Imagens compiladas e serviços web e banco iniciados.
+- [x] Porta 8080 pública e página inicial acessível sem login do GitHub.
+- [x] Login, validação de CPF, agendamento e API verificados na URL pública.
+- [x] Banco com dados fictícios de demonstração.
+
+## Usuários de demonstração
+
+| Perfil | Usuário |
+| --- | --- |
+| Recepção | `recepcao@clinicavida.local` |
+| Médico | `medico@clinicavida.local` |
+
+As senhas de demonstração são configuradas fora do repositório no `.env` do Codespace.
