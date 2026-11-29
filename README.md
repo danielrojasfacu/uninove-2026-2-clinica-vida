@@ -12,3 +12,8 @@ aplicação completa entregue na Aula 20. O enunciado completo do case está em
 - RA: 925110230
 - Turma: quinta-feira
 - O que espero aprender: espero aprender muito.
+
+## Ambiente .NET
+
+- SDK: 10.0.404
+- Executar: `cd ClinicaVida.Web` e depois `dotnet watch run`.
