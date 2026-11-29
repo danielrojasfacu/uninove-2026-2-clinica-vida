@@ -6,9 +6,11 @@ public class Consulta
     [Display(Name = "Paciente")]
     [Range(1, int.MaxValue, ErrorMessage = "Selecione o paciente.")]
     public int PacienteId { get; set; }
+    public Paciente? Paciente { get; set; }
     [Display(Name = "Médico")]
     [Range(1, int.MaxValue, ErrorMessage = "Selecione o médico.")]
     public int MedicoId { get; set; }
+    public Medico? Medico { get; set; }
     [Display(Name = "Data da consulta")]
     [Required(ErrorMessage = "Informe a data da consulta.")]
     [DataType(DataType.Date)]
