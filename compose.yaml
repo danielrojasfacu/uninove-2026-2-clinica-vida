@@ -2,6 +2,7 @@ services:
   web:
     build: .
     ports: ["8080:8080"]
+    volumes: ["chaves-protecao:/root/.aspnet/DataProtection-Keys"]
     environment:
       ASPNETCORE_ENVIRONMENT: Production
       ConnectionStrings__DefaultConnection: ${CONNECTION_STRING:?Defina CONNECTION_STRING no .env}
@@ -25,3 +26,4 @@ services:
       start_period: 30s
 volumes:
   dados-mysql:
+  chaves-protecao:
