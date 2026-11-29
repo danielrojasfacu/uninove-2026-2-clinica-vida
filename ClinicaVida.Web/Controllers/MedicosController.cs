@@ -1,20 +1,45 @@
 using ClinicaVida.Web.Models;
 using Microsoft.AspNetCore.Mvc;
+using ClinicaVida.Web.Data;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authorization;
 namespace ClinicaVida.Web.Controllers;
-public class MedicosController : Controller
+public class MedicosController(ClinicaContext context) : Controller
 {
-    public IActionResult Index(int? especialidadeId)
+    public async Task<IActionResult> Index(int? especialidadeId)
     {
-        var medicos = ClinicaEmMemoria.Medicos.AsEnumerable();
+        var medicos = context.Medicos.Include(m => m.Especialidade).AsNoTracking().AsQueryable();
         if (especialidadeId is not null) medicos = medicos.Where(m => m.EspecialidadeId == especialidadeId);
-        ViewBag.Especialidades = ClinicaEmMemoria.Especialidades;
-        return View(medicos.OrderBy(m => m.Nome).ToList());
+        ViewBag.Especialidades = await context.Especialidades.ToListAsync();
+        return View(await medicos.OrderBy(m => m.Nome).ToListAsync());
     }
-    public IActionResult Details(int id)
+    public async Task<IActionResult> Details(int id)
     {
-        var medico = ClinicaEmMemoria.Medicos.FirstOrDefault(m => m.Id == id);
+        var medico = await context.Medicos.Include(m => m.Especialidade).FirstOrDefaultAsync(m => m.Id == id);
         if (medico is null) return NotFound();
-        medico.Especialidade = ClinicaEmMemoria.Especialidades.FirstOrDefault(e => e.Id == medico.EspecialidadeId);
         return View(medico);
+    }
+
+    [Authorize(Roles = "Recepcao"), HttpGet]
+    public async Task<IActionResult> Delete(int id)
+    {
+        var medico = await context.Medicos.FindAsync(id);
+        return medico is null ? NotFound() : View(medico);
+    }
+
+    [Authorize(Roles = "Recepcao"), HttpPost, ActionName("Delete"), ValidateAntiForgeryToken]
+    public async Task<IActionResult> DeleteConfirmed(int id)
+    {
+        var medico = await context.Medicos.FindAsync(id);
+        if (medico is null) return NotFound();
+        context.Medicos.Remove(medico);
+        try { await context.SaveChangesAsync(); }
+        catch (DbUpdateException)
+        {
+            TempData["Erro"] = "Não é possível excluir um médico que já tem consultas.";
+            return RedirectToAction(nameof(Index));
+        }
+        TempData["Sucesso"] = "Médico excluído.";
+        return RedirectToAction(nameof(Index));
     }
 }
