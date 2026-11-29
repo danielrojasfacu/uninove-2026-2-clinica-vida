@@ -26,3 +26,15 @@ A senha é configurada fora do repositório, com `dotnet user-secrets set
 "ConnectionStrings:DefaultConnection" "Server=127.0.0.1;Port=3307;Database=clinicavida;User=clinicaapp;Password=SUA_SENHA;"`
 na pasta `ClinicaVida.Web`. Com o MySQL em execução, aplique as migrations com
 `dotnet ef database update`, usando a ferramenta `dotnet-ef` da versão 9.
+
+## API de consultas
+
+Os endpoints exigem autenticação. Sem cookie válido, retornam 401.
+
+| Verbo | Rota | Operação | Sucesso |
+| --- | --- | --- | --- |
+| GET | `/api/consultas` | Lista a agenda, com filtros `data` e `medicoId` | 200 |
+| GET | `/api/consultas/{id}` | Exibe uma consulta | 200 |
+| POST | `/api/consultas` | Agenda uma consulta | 201 e Location |
+| PUT | `/api/consultas/{id}` | Altera uma consulta | 204 |
+| DELETE | `/api/consultas/{id}` | Cancela uma consulta | 204 |

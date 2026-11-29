@@ -1,0 +1,42 @@
+@host = http://localhost:5144
+@cookie = .AspNetCore.Identity.Application=COLE_AQUI
+
+### Lista
+GET {{host}}/api/consultas
+Cookie: {{cookie}}
+
+### Filtros
+GET {{host}}/api/consultas?data=2027-01-01&medicoId=1
+Cookie: {{cookie}}
+
+### Item inexistente
+GET {{host}}/api/consultas/9999
+Cookie: {{cookie}}
+
+### Criar
+POST {{host}}/api/consultas
+Content-Type: application/json
+Cookie: {{cookie}}
+
+{"pacienteId":1,"medicoId":1,"data":"2027-01-01","horario":"14:30"}
+
+### Corpo inválido
+POST {{host}}/api/consultas
+Content-Type: application/json
+Cookie: {{cookie}}
+
+{"pacienteId":1,"horario":"14:30"}
+
+### Alterar
+PUT {{host}}/api/consultas/1
+Content-Type: application/json
+Cookie: {{cookie}}
+
+{"pacienteId":1,"medicoId":1,"data":"2027-01-02","horario":"09:00"}
+
+### Excluir
+DELETE {{host}}/api/consultas/1
+Cookie: {{cookie}}
+
+### Sem autenticação
+GET {{host}}/api/consultas
