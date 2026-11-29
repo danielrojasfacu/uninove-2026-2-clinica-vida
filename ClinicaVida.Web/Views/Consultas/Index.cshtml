@@ -1,4 +1,7 @@
 @model IEnumerable<Consulta>
 <h1>Agenda</h1>
 <p><a asp-action="Agendar">Agendar consulta</a></p>
-<ul>@foreach (var consulta in Model) { <li>@consulta.Data.ToString("dd/MM/yyyy") @consulta.Horario — @consulta.Paciente?.Nome — @consulta.Medico?.Nome</li> }</ul>
+<form method="get"><label for="data">Data</label><input type="date" id="data" name="data" value="@(((DateTime)ViewData["Data"]!).ToString("yyyy-MM-dd"))" /><button type="submit">Consultar</button></form>
+<table><thead><tr><th>Horário</th><th>Paciente</th><th>Médico</th><th>Especialidade</th></tr></thead><tbody>
+@foreach (var consulta in Model) { <tr><td>@consulta.Horario.ToString(@"hh\:mm")</td><td>@consulta.Paciente?.Nome</td><td>@consulta.Medico?.Nome</td><td>@consulta.Medico?.Especialidade?.Nome</td></tr> }
+</tbody></table><a asp-action="Relatorio">Relatório por especialidade</a>

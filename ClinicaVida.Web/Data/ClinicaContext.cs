@@ -15,6 +15,12 @@ public class ClinicaContext(DbContextOptions<ClinicaContext> options) : Identity
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
+        modelBuilder.Entity<Medico>().HasOne(m => m.Especialidade).WithMany(e => e.Medicos).HasForeignKey(m => m.EspecialidadeId).OnDelete(DeleteBehavior.Restrict);
+        modelBuilder.Entity<Consulta>().HasOne(c => c.Medico).WithMany(m => m.Consultas).HasForeignKey(c => c.MedicoId).OnDelete(DeleteBehavior.Restrict);
+        modelBuilder.Entity<Consulta>().HasOne(c => c.Paciente).WithMany(p => p.Consultas).HasForeignKey(c => c.PacienteId).OnDelete(DeleteBehavior.Restrict);
+        modelBuilder.Entity<Medico>().HasIndex(m => m.Crm).IsUnique();
+        modelBuilder.Entity<Paciente>().HasIndex(p => p.Cpf).IsUnique();
+        modelBuilder.Entity<Consulta>().HasIndex(c => new { c.MedicoId, c.Data, c.Horario }).IsUnique();
         modelBuilder.Entity<Especialidade>().HasData(
             new Especialidade { Id = 1, Nome = "Clínica Geral", Descricao = "Rotina e encaminhamentos" },
             new Especialidade { Id = 2, Nome = "Cardiologia", Descricao = "Coração e circulação" },

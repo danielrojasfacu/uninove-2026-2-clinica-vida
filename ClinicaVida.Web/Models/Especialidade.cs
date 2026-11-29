@@ -7,4 +7,5 @@ public class Especialidade
     public string Nome { get; set; } = string.Empty;
     [StringLength(200)]
     public string? Descricao { get; set; }
+    public ICollection<Medico> Medicos { get; set; } = new List<Medico>();
 }

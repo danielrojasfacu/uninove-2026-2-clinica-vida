@@ -1,5 +1,6 @@
 using ClinicaVida.Web.Data;
 using ClinicaVida.Web.Models;
+using ClinicaVida.Web.Models.ViewModels;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
@@ -15,7 +16,19 @@ public class ConsultasController(ClinicaContext context) : Controller
     private const string CookieUnidade = "unidade-preferida";
     private static readonly string[] Unidades = ["Tatuapé", "Santana", "Vila Mariana"];
 
-    public async Task<IActionResult> Index() => View(await context.Consultas.Include(c => c.Paciente).Include(c => c.Medico).OrderBy(c => c.Data).ToListAsync());
+    public async Task<IActionResult> Index(DateTime? data)
+    {
+        var dia = data?.Date ?? DateTime.Today;
+        ViewData["Data"] = dia;
+        return View(await context.Consultas.Include(c => c.Paciente).Include(c => c.Medico).ThenInclude(m => m!.Especialidade).Where(c => c.Data == dia).OrderBy(c => c.Horario).AsNoTracking().ToListAsync());
+    }
+
+    public async Task<IActionResult> Relatorio()
+    {
+        var dados = await context.Consultas.GroupBy(c => c.Medico!.Especialidade!.Nome)
+            .Select(g => new RelatorioItemViewModel { Especialidade = g.Key, Total = g.Count() }).OrderByDescending(x => x.Total).ToListAsync();
+        return View(dados);
+    }
 
     [AllowAnonymous]
     public IActionResult Solicitar() => View();

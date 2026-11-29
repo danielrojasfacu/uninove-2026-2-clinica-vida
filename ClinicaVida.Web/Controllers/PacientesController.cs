@@ -18,10 +18,16 @@ public class PacientesController : Controller
         var paciente = await _context.Pacientes.FirstOrDefaultAsync(p => p.Id == id);
         return paciente is null ? NotFound() : View(paciente);
     }
+    public async Task<IActionResult> Historico(int? id)
+    {
+        var paciente = await _context.Pacientes.Include(p => p.Consultas.OrderByDescending(c => c.Data)).ThenInclude(c => c.Medico).AsNoTracking().FirstOrDefaultAsync(p => p.Id == id);
+        return paciente is null ? NotFound() : View(paciente);
+    }
     public IActionResult Create() => View();
     [HttpPost, ValidateAntiForgeryToken]
     public async Task<IActionResult> Create([Bind("Nome,Cpf,DataNascimento,Telefone,Email")] Paciente paciente)
     {
+        if (await _context.Pacientes.AnyAsync(p => p.Cpf == paciente.Cpf)) ModelState.AddModelError(nameof(Paciente.Cpf), "CPF já cadastrado.");
         if (!ModelState.IsValid) return View(paciente);
         _context.Pacientes.Add(paciente);
         await _context.SaveChangesAsync();
@@ -37,6 +43,7 @@ public class PacientesController : Controller
     public async Task<IActionResult> Edit(int id, [Bind("Id,Nome,Cpf,DataNascimento,Telefone,Email")] Paciente paciente)
     {
         if (id != paciente.Id) return NotFound();
+        if (await _context.Pacientes.AnyAsync(p => p.Cpf == paciente.Cpf && p.Id != id)) ModelState.AddModelError(nameof(Paciente.Cpf), "CPF já cadastrado.");
         if (!ModelState.IsValid) return View(paciente);
         if (!await _context.Pacientes.AnyAsync(p => p.Id == id)) return NotFound();
         _context.Update(paciente);
@@ -55,7 +62,8 @@ public class PacientesController : Controller
         var paciente = await _context.Pacientes.FindAsync(id);
         if (paciente is null) return NotFound();
         _context.Pacientes.Remove(paciente);
-        await _context.SaveChangesAsync();
+        try { await _context.SaveChangesAsync(); }
+        catch (DbUpdateException) { TempData["Erro"] = "Não é possível excluir um paciente com consultas."; return RedirectToAction(nameof(Index)); }
         TempData["Sucesso"] = "Paciente excluído.";
         return RedirectToAction(nameof(Index));
     }

@@ -2,3 +2,4 @@
 <h1>@Model.Nome</h1>
 <dl><dt>CPF</dt><dd>@Model.Cpf</dd><dt>Nascimento</dt><dd>@Model.DataNascimento.ToString("dd/MM/yyyy")</dd><dt>Telefone</dt><dd>@Model.Telefone</dd><dt>E-mail</dt><dd>@Model.Email</dd></dl>
 <a asp-action="Index">Voltar</a>
+<a asp-action="Historico" asp-route-id="@Model.Id">Histórico de consultas</a>

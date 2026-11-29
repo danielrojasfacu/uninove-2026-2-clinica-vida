@@ -9,4 +9,5 @@ public class Medico
     public string Crm { get; set; } = string.Empty;
     public int EspecialidadeId { get; set; }
     public Especialidade? Especialidade { get; set; }
+    public ICollection<Consulta> Consultas { get; set; } = new List<Consulta>();
 }

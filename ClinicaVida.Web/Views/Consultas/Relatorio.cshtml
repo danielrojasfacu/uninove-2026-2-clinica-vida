@@ -1,0 +1,4 @@
+@model IEnumerable<ClinicaVida.Web.Models.ViewModels.RelatorioItemViewModel>
+<h1>Consultas por especialidade</h1><table><thead><tr><th>Especialidade</th><th>Total</th></tr></thead><tbody>
+@foreach (var item in Model) { <tr><td>@item.Especialidade</td><td>@item.Total</td></tr> }
+</tbody></table><a asp-action="Index">Voltar à agenda</a>

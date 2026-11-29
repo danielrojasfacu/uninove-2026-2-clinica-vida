@@ -48,9 +48,10 @@ namespace ClinicaVida.Web.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("MedicoId");
-
                     b.HasIndex("PacienteId");
+
+                    b.HasIndex("MedicoId", "Data", "Horario")
+                        .IsUnique();
 
                     b.ToTable("Consultas");
                 });
@@ -126,6 +127,9 @@ namespace ClinicaVida.Web.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("Crm")
+                        .IsUnique();
+
                     b.HasIndex("EspecialidadeId");
 
                     b.ToTable("Medicos");
@@ -191,6 +195,9 @@ namespace ClinicaVida.Web.Migrations
                         .HasColumnType("varchar(20)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("Cpf")
+                        .IsUnique();
 
                     b.ToTable("Pacientes");
                 });
@@ -394,15 +401,15 @@ namespace ClinicaVida.Web.Migrations
             modelBuilder.Entity("ClinicaVida.Web.Models.Consulta", b =>
                 {
                     b.HasOne("ClinicaVida.Web.Models.Medico", "Medico")
-                        .WithMany()
+                        .WithMany("Consultas")
                         .HasForeignKey("MedicoId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("ClinicaVida.Web.Models.Paciente", "Paciente")
-                        .WithMany()
+                        .WithMany("Consultas")
                         .HasForeignKey("PacienteId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Medico");
@@ -413,9 +420,9 @@ namespace ClinicaVida.Web.Migrations
             modelBuilder.Entity("ClinicaVida.Web.Models.Medico", b =>
                 {
                     b.HasOne("ClinicaVida.Web.Models.Especialidade", "Especialidade")
-                        .WithMany()
+                        .WithMany("Medicos")
                         .HasForeignKey("EspecialidadeId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Especialidade");
@@ -470,6 +477,21 @@ namespace ClinicaVida.Web.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("ClinicaVida.Web.Models.Especialidade", b =>
+                {
+                    b.Navigation("Medicos");
+                });
+
+            modelBuilder.Entity("ClinicaVida.Web.Models.Medico", b =>
+                {
+                    b.Navigation("Consultas");
+                });
+
+            modelBuilder.Entity("ClinicaVida.Web.Models.Paciente", b =>
+                {
+                    b.Navigation("Consultas");
                 });
 #pragma warning restore 612, 618
         }
