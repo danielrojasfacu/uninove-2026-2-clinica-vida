@@ -1,0 +1,3 @@
+@model ClinicaVida.Web.Models.Paciente
+<h1>Excluir paciente</h1><p>Confirme a exclusão de @Model.Nome, CPF @Model.Cpf.</p>
+<form asp-action="Delete" method="post"><input type="hidden" asp-for="Id" /><button type="submit">Confirmar exclusão</button> <a asp-action="Index">Cancelar</a></form>

@@ -1,0 +1,60 @@
+using ClinicaVida.Web.Data;
+using ClinicaVida.Web.Models;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+
+namespace ClinicaVida.Web.Controllers;
+
+public class PacientesController : Controller
+{
+    private readonly ClinicaContext _context;
+    public PacientesController(ClinicaContext context) => _context = context;
+
+    public async Task<IActionResult> Index() => View(await _context.Pacientes.OrderBy(p => p.Nome).ToListAsync());
+    public async Task<IActionResult> Details(int? id)
+    {
+        var paciente = await _context.Pacientes.FirstOrDefaultAsync(p => p.Id == id);
+        return paciente is null ? NotFound() : View(paciente);
+    }
+    public IActionResult Create() => View();
+    [HttpPost, ValidateAntiForgeryToken]
+    public async Task<IActionResult> Create([Bind("Nome,Cpf,DataNascimento,Telefone,Email")] Paciente paciente)
+    {
+        if (!ModelState.IsValid) return View(paciente);
+        _context.Pacientes.Add(paciente);
+        await _context.SaveChangesAsync();
+        TempData["Sucesso"] = $"Paciente {paciente.Nome} cadastrado com sucesso.";
+        return RedirectToAction(nameof(Index));
+    }
+    public async Task<IActionResult> Edit(int? id)
+    {
+        var paciente = await _context.Pacientes.FirstOrDefaultAsync(p => p.Id == id);
+        return paciente is null ? NotFound() : View(paciente);
+    }
+    [HttpPost, ValidateAntiForgeryToken]
+    public async Task<IActionResult> Edit(int id, [Bind("Id,Nome,Cpf,DataNascimento,Telefone,Email")] Paciente paciente)
+    {
+        if (id != paciente.Id) return NotFound();
+        if (!ModelState.IsValid) return View(paciente);
+        if (!await _context.Pacientes.AnyAsync(p => p.Id == id)) return NotFound();
+        _context.Update(paciente);
+        await _context.SaveChangesAsync();
+        TempData["Sucesso"] = "Cadastro atualizado.";
+        return RedirectToAction(nameof(Index));
+    }
+    public async Task<IActionResult> Delete(int? id)
+    {
+        var paciente = await _context.Pacientes.FirstOrDefaultAsync(p => p.Id == id);
+        return paciente is null ? NotFound() : View(paciente);
+    }
+    [HttpPost, ActionName("Delete"), ValidateAntiForgeryToken]
+    public async Task<IActionResult> DeleteConfirmed(int id)
+    {
+        var paciente = await _context.Pacientes.FindAsync(id);
+        if (paciente is null) return NotFound();
+        _context.Pacientes.Remove(paciente);
+        await _context.SaveChangesAsync();
+        TempData["Sucesso"] = "Paciente excluído.";
+        return RedirectToAction(nameof(Index));
+    }
+}

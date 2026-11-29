@@ -31,3 +31,4 @@ body {
 }
 .erro-campo { color: #C84B31; font-size: 0.9rem; display: block; }
 .erro-resumo { color: #C84B31; border-left: 4px solid #C84B31; padding-left: 12px; }
+.alerta-sucesso { background: #EAF5F1; border-left: 4px solid #2E9E7E; color: #0B6E75; padding: 10px 16px; border-radius: 0 6px 6px 0; }

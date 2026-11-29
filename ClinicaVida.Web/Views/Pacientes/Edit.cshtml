@@ -1,0 +1,4 @@
+@model ClinicaVida.Web.Models.Paciente
+<h1>Editar paciente</h1>
+<form asp-action="Edit" method="post"><input type="hidden" asp-for="Id" /><partial name="_Formulario" model="Model" /><button type="submit">Salvar</button> <a asp-action="Index">Cancelar</a></form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }
