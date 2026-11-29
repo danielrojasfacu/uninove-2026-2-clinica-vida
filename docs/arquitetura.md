@@ -36,8 +36,7 @@ Requisições observadas na aba Network do Chrome em 28/11/2026:
 | GET | `https://github.com/dashboard` | 200 |
 | GET | `https://github.githubassets.com/assets/react-is-e0b593954b4706d8.js` | 200 (cache de memória) |
 | GET | `https://github.githubassets.com/assets/dark-534def0b30583f22.css` | 200 (cache de disco) |
-
-Na lista do Network também foi observado `repositories_search?limit=10` com status 304. O método dessa requisição não ficou visível na captura.
+| GET | `https://github.com/github-copilot/chat/repositories_search?limit=10` | 304 Not Modified |
 
 Consultas adicionais feitas com curl para github.com na mesma data:
 
