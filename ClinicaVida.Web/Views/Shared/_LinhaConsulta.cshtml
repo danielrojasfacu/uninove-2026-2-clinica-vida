@@ -1,0 +1,2 @@
+@model Consulta
+<tr><td>@Model.Horario.ToString(@"hh\:mm")</td><td>@Model.Paciente?.Nome</td><td>@Model.Medico?.Nome</td><td>@Model.Medico?.Especialidade?.Nome</td></tr>

@@ -1,6 +1,5 @@
 @model ClinicaVida.Web.Models.Consulta
 @{ ViewData["Title"] = "Consulta confirmada"; }
-@if (TempData["Sucesso"] != null) { <p class="alerta-sucesso">@TempData["Sucesso"]</p> }
 <h1>Consulta confirmada</h1>
 <dl><dt>Paciente</dt><dd>@ViewBag.PacienteNome</dd><dt>Médico</dt><dd>@ViewBag.MedicoNome</dd><dt>Data</dt><dd>@Model.Data.ToString("dd/MM/yyyy")</dd><dt>Horário</dt><dd>@Model.Horario.ToString(@"hh\:mm")</dd></dl>
 <a asp-action="Agendar">Agendar outra consulta</a>

@@ -13,9 +13,9 @@
     <button type="submit">Filtrar</button>
 </form>
 <p>@Model.Count() médico(s) na lista.</p>
-<ul>
+<div class="row g-4">
 @foreach (var medico in Model)
 {
-    <li><a href="/Medicos/Details/@medico.Id">@medico.Nome</a>, CRM @medico.Crm</li>
+    <div class="col-12 col-md-6 col-lg-4"><partial name="_CardMedico" model="medico" /></div>
 }
-</ul>
+</div>

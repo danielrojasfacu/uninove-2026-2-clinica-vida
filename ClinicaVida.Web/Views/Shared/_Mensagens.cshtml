@@ -1,0 +1,6 @@
+@foreach (var item in new[] { ("Sucesso", "success"), ("Aviso", "warning"), ("Erro", "danger") })
+{
+    if (TempData[item.Item1] is string mensagem) {
+        <div class="alert alert-@item.Item2 alert-dismissible fade show" role="alert">@mensagem<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fechar"></button></div>
+    }
+}

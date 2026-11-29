@@ -1,4 +1,4 @@
 @model ClinicaVida.Web.Models.Paciente
 <h1>Novo paciente</h1>
-<form asp-action="Create" method="post"><partial name="_Formulario" model="Model" /><button type="submit">Cadastrar</button> <a asp-action="Index">Cancelar</a></form>
+<form asp-action="Create" method="post"><partial name="_Formulario" model="Model" /><button class="btn btn-primary mt-3" type="submit">Cadastrar</button> <a asp-action="Index">Cancelar</a></form>
 @section Scripts { <partial name="_ValidationScriptsPartial" /> }

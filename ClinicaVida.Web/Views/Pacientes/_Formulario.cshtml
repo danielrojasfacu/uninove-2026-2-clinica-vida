@@ -1,7 +1,9 @@
 @model ClinicaVida.Web.Models.Paciente
 <div asp-validation-summary="ModelOnly"></div>
-<label asp-for="Nome"></label><input asp-for="Nome" /><span asp-validation-for="Nome"></span>
-<label asp-for="Cpf"></label><input asp-for="Cpf" placeholder="000.000.000-00" /><span asp-validation-for="Cpf"></span>
-<label asp-for="DataNascimento"></label><input asp-for="DataNascimento" type="date" /><span asp-validation-for="DataNascimento"></span>
-<label asp-for="Telefone"></label><input asp-for="Telefone" /><span asp-validation-for="Telefone"></span>
-<label asp-for="Email"></label><input asp-for="Email" /><span asp-validation-for="Email"></span>
+<div class="row g-3">
+<div class="col-12 col-md-6"><label class="form-label" asp-for="Nome"></label><input class="form-control" asp-for="Nome" /><span asp-validation-for="Nome"></span></div>
+<div class="col-12 col-md-6"><label class="form-label" asp-for="Cpf"></label><input class="form-control" asp-for="Cpf" placeholder="000.000.000-00" /><span asp-validation-for="Cpf"></span></div>
+<div class="col-12 col-md-4"><label class="form-label" asp-for="DataNascimento"></label><input class="form-control" asp-for="DataNascimento" type="date" /><span asp-validation-for="DataNascimento"></span></div>
+<div class="col-12 col-md-4"><label class="form-label" asp-for="Telefone"></label><input class="form-control" asp-for="Telefone" /><span asp-validation-for="Telefone"></span></div>
+<div class="col-12 col-md-4"><label class="form-label" asp-for="Email"></label><input class="form-control" asp-for="Email" /><span asp-validation-for="Email"></span></div>
+</div>

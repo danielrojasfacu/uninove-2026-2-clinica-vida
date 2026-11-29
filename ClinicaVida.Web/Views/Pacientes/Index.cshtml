@@ -1,11 +1,9 @@
 @model IEnumerable<ClinicaVida.Web.Models.Paciente>
 @{ ViewData["Title"] = "Pacientes"; }
 <h1>Pacientes</h1>
-@if (TempData["Sucesso"] != null) { <p class="alerta-sucesso">@TempData["Sucesso"]</p> }
-@if (TempData["Erro"] != null) { <p role="alert">@TempData["Erro"]</p> }
 <a asp-action="Create">Novo paciente</a>
-<table><thead><tr><th>Nome</th><th>CPF</th><th>Telefone</th><th>Ações</th></tr></thead><tbody>
+<div class="table-responsive"><table class="table table-striped table-hover"><thead><tr><th>Nome</th><th>CPF</th><th>Telefone</th><th>Ações</th></tr></thead><tbody>
 @foreach (var paciente in Model) {
   <tr><td>@paciente.Nome</td><td>@paciente.Cpf</td><td>@paciente.Telefone</td><td><a asp-action="Details" asp-route-id="@paciente.Id">Ver</a> <a asp-action="Edit" asp-route-id="@paciente.Id">Editar</a> <a asp-action="Delete" asp-route-id="@paciente.Id">Excluir</a></td></tr>
 }
-</tbody></table>
+</tbody></table></div>

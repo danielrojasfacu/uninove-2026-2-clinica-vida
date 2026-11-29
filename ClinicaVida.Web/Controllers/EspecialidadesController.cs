@@ -1,21 +1,25 @@
 using Microsoft.AspNetCore.Mvc;
 using ClinicaVida.Web.Models;
+using ClinicaVida.Web.Data;
+using Microsoft.EntityFrameworkCore;
 
 namespace ClinicaVida.Web.Controllers;
 
-public class EspecialidadesController : Controller
+public class EspecialidadesController(ClinicaContext context) : Controller
 {
-    public IActionResult Index()
+    public async Task<IActionResult> Index()
     {
-        ViewBag.MedicosPorEspecialidade = ClinicaEmMemoria.Especialidades.ToDictionary(e => e.Id, e => ClinicaEmMemoria.Medicos.Count(m => m.EspecialidadeId == e.Id));
-        return View(ClinicaEmMemoria.Especialidades);
+        var especialidades = await context.Especialidades.Include(e => e.Medicos).AsNoTracking().ToListAsync();
+        ViewBag.MedicosPorEspecialidade = especialidades.ToDictionary(e => e.Id, e => e.Medicos.Count);
+        return View(especialidades);
     }
 
-    public IActionResult Details(int id, string? nome)
+    public async Task<IActionResult> Details(int id, string? nome)
     {
-        if (id < 1 || id > 3) return NotFound();
+        var especialidade = await context.Especialidades.FindAsync(id);
+        if (especialidade is null) return NotFound();
         ViewData["Id"] = id;
-        ViewData["Nome"] = nome;
+        ViewData["Nome"] = especialidade.Nome;
         return View();
     }
 }

@@ -1,6 +1,5 @@
 @{ ViewData["Title"] = "Agendar consulta, etapa 1 de 2"; }
 <h1>Agendar consulta</h1><p>Etapa 1 de 2: especialidade, médico e unidade.</p>
-@if (TempData["Aviso"] != null) { <p class="alerta-aviso">@TempData["Aviso"]</p> }
 <label for="especialidadeId">Especialidade</label>
 <select id="especialidadeId" asp-items="ViewBag.Especialidades"><option value="">Selecione a especialidade</option></select>
 <form asp-action="Agendar" method="post">

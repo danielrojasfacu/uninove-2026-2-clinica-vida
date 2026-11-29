@@ -1,0 +1,2 @@
+@model Medico
+<div class="card h-100 shadow-sm"><div class="card-body d-flex flex-column"><h2 class="card-title h5">@Model.Nome</h2><p>CRM @Model.Crm</p><p>@Model.Especialidade?.Nome</p><a class="btn btn-primary btn-sm mt-auto" asp-controller="Medicos" asp-action="Details" asp-route-id="@Model.Id">Ver detalhes</a></div></div>

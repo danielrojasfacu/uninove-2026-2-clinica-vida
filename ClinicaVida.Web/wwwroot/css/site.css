@@ -35,3 +35,9 @@ body {
 .grade-horarios { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
 .grade-horarios .horario { background: #EAF5F1; border: 1.5px solid #2E9E7E; color: #0B6E75; border-radius: 6px; padding: 8px 16px; cursor: pointer; }
 .grade-horarios .horario.selecionado { background: #0B6E75; color: #fff; }
+:root { --vida-primaria:#0B6E75; --vida-secundaria:#2E9E7E; --vida-destaque:#E4572E; --vida-fundo:#F4F7F6; --vida-texto:#1F2A30; --vida-borda:#D6E2E0; --bs-body-bg:#F4F7F6; --bs-body-color:#1F2A30; --bs-border-color:#D6E2E0; }
+.navbar-vida { background:var(--vida-primaria); }
+.footer-vida { background:#fff; border-top:3px solid var(--vida-secundaria); }
+.btn-primary { --bs-btn-bg:var(--vida-primaria); --bs-btn-border-color:var(--vida-primaria); --bs-btn-hover-bg:#095A60; --bs-btn-hover-border-color:#095A60; }
+.field-validation-error { color:var(--vida-destaque); display:block; }
+.input-validation-error { border-color:var(--vida-destaque); }
