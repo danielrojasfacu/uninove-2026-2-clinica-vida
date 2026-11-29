@@ -1,6 +1,6 @@
 @model RegistroViewModel
 <h1>Criar conta</h1><form asp-action="Registrar" method="post"><div asp-validation-summary="ModelOnly"></div>
-<label asp-for="Email"></label><input asp-for="Email" /><span asp-validation-for="Email"></span>
-<label asp-for="Senha"></label><input asp-for="Senha" /><span asp-validation-for="Senha"></span>
-<label asp-for="Confirmacao"></label><input asp-for="Confirmacao" /><span asp-validation-for="Confirmacao"></span>
-<button type="submit">Cadastrar</button></form>
+<div class="row g-3"><div class="col-12 col-md-6"><label class="form-label" asp-for="Email"></label><input class="form-control" asp-for="Email" /><span asp-validation-for="Email"></span></div>
+<div class="col-12 col-md-6"><label class="form-label" asp-for="Senha"></label><input class="form-control" asp-for="Senha" /><span asp-validation-for="Senha"></span></div>
+<div class="col-12 col-md-6"><label class="form-label" asp-for="Confirmacao"></label><input class="form-control" asp-for="Confirmacao" /><span asp-validation-for="Confirmacao"></span></div></div>
+<button class="btn btn-primary mt-3" type="submit">Cadastrar</button></form>

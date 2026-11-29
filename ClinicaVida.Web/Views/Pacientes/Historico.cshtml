@@ -1,5 +1,5 @@
 @model Paciente
 <h1>Histórico de @Model.Nome</h1>
-<table><thead><tr><th>Data</th><th>Horário</th><th>Médico</th></tr></thead><tbody>
+<div class="table-responsive"><table class="table table-striped table-hover"><thead><tr><th>Data</th><th>Horário</th><th>Médico</th></tr></thead><tbody>
 @foreach (var consulta in Model.Consultas) { <tr><td>@consulta.Data.ToString("dd/MM/yyyy")</td><td>@consulta.Horario.ToString(@"hh\:mm")</td><td>@consulta.Medico?.Nome</td></tr> }
-</tbody></table><a asp-action="Details" asp-route-id="@Model.Id">Voltar</a>
+</tbody></table></div><a asp-action="Details" asp-route-id="@Model.Id">Voltar</a>

@@ -3,11 +3,11 @@
 <h1>Agendar consulta</h1><p>Etapa 2 de 2, com <strong>@ViewBag.MedicoNome</strong>.</p>
 <form asp-action="AgendarHorario" method="post">
     <div asp-validation-summary="ModelOnly" class="erro-resumo"></div>
-    <label asp-for="PacienteId"></label><select asp-for="PacienteId" asp-items="ViewBag.Pacientes"><option value="">Selecione o paciente</option></select><span asp-validation-for="PacienteId" class="erro-campo"></span>
+    <div class="row g-3"><div class="col-12 col-md-6"><label class="form-label" asp-for="PacienteId"></label><select class="form-select" asp-for="PacienteId" asp-items="ViewBag.Pacientes"><option value="">Selecione o paciente</option></select><span asp-validation-for="PacienteId" class="erro-campo"></span></div>
     <input type="hidden" id="medicoId" value="@ViewBag.MedicoId" />
-    <label asp-for="Data"></label><input asp-for="Data" id="data" /><span asp-validation-for="Data" class="erro-campo"></span>
-    <label asp-for="Horario"></label><div id="horarios" class="grade-horarios"></div><input asp-for="Horario" type="hidden" id="horarioEscolhido" /><span asp-validation-for="Horario" class="erro-campo"></span>
-    <label asp-for="Observacoes"></label><textarea asp-for="Observacoes" rows="3"></textarea><span asp-validation-for="Observacoes" class="erro-campo"></span>
-    <button type="submit">Confirmar agendamento</button><a asp-action="Agendar">Voltar para a etapa 1</a>
+    <div class="col-12 col-md-6"><label class="form-label" asp-for="Data"></label><input class="form-control" asp-for="Data" id="data" /><span asp-validation-for="Data" class="erro-campo"></span></div>
+    <div class="col-12"><label class="form-label" asp-for="Horario"></label><div id="horarios" class="grade-horarios"></div><input asp-for="Horario" type="hidden" id="horarioEscolhido" /><span asp-validation-for="Horario" class="erro-campo"></span></div>
+    <div class="col-12"><label class="form-label" asp-for="Observacoes"></label><textarea class="form-control" asp-for="Observacoes" rows="3"></textarea><span asp-validation-for="Observacoes" class="erro-campo"></span></div></div>
+    <button class="btn btn-primary mt-3" type="submit">Confirmar agendamento</button> <a asp-action="Agendar">Voltar para a etapa 1</a>
 </form>
 @section Scripts { <partial name="_ValidationScriptsPartial" /><script src="~/js/agendamento-ajax.js" defer></script> }
