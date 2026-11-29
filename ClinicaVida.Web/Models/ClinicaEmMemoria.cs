@@ -1,6 +1,13 @@
 namespace ClinicaVida.Web.Models;
 public static class ClinicaEmMemoria
 {
+    public static List<Paciente> Pacientes { get; } = new()
+    {
+        new() { Id = 1, Nome = "Ana Beatriz Rocha", Cpf = "123.456.789-09" },
+        new() { Id = 2, Nome = "Carlos Eduardo Lima", Cpf = "987.654.321-00" },
+        new() { Id = 3, Nome = "Mariana Tavares", Cpf = "111.222.333-44" }
+    };
+    public static List<Consulta> Consultas { get; } = new();
     public static List<Especialidade> Especialidades { get; } = new()
     {
         new() { Id = 1, Nome = "Cardiologia", Descricao = "Coração e vasos" },
