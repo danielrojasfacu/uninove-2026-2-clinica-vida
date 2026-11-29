@@ -1,0 +1,7 @@
+{
+  "name": "Clinica Vida+",
+  "image": "mcr.microsoft.com/devcontainers/dotnet:10.0",
+  "features": { "ghcr.io/devcontainers/features/docker-in-docker:2": {} },
+  "forwardPorts": [8080],
+  "customizations": { "vscode": { "extensions": ["ms-dotnettools.csdevkit"] } }
+}

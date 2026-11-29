@@ -38,3 +38,13 @@ Os endpoints exigem autenticação. Sem cookie válido, retornam 401.
 | POST | `/api/consultas` | Agenda uma consulta | 201 e Location |
 | PUT | `/api/consultas/{id}` | Altera uma consulta | 204 |
 | DELETE | `/api/consultas/{id}` | Cancela uma consulta | 204 |
+
+## Publicação
+
+Para executar com Docker, crie um arquivo `.env` local com as variáveis
+`MYSQL_ROOT_PASSWORD`, `MYSQL_PASSWORD`, `CONNECTION_STRING` e
+`SEED_RECEPCAO_SENHA`. A connection string deve usar `server=db`, banco
+`clinicavida`, usuário `clinica` e a mesma senha de `MYSQL_PASSWORD`.
+Execute `docker compose up --build`. Para Codespaces, abra a branch de deploy,
+crie o `.env` no ambiente, inicie o Compose e torne a porta 8080 pública.
+A URL só responde enquanto o Codespace e os contêineres estão ativos.
