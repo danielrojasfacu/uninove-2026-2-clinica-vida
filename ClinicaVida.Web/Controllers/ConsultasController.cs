@@ -55,6 +55,8 @@ public class ConsultasController(ClinicaContext context) : Controller
         ModelState.Remove(nameof(Consulta.MedicoId));
         if (consulta.Data.Date <= DateTime.Today) ModelState.AddModelError("Data", "A consulta precisa ser em uma data futura.");
         if (consulta.Horario < TimeSpan.FromHours(7) || consulta.Horario >= TimeSpan.FromHours(19)) ModelState.AddModelError("Horario", "A Clínica Vida+ atende das 07h às 19h.");
+        if (await context.Consultas.AnyAsync(c => c.MedicoId == medicoId && c.Data == consulta.Data.Date && c.Horario == consulta.Horario))
+            ModelState.AddModelError("Horario", "Este horário já está ocupado.");
         if (!await context.Pacientes.AnyAsync(p => p.Id == consulta.PacienteId)) ModelState.AddModelError("PacienteId", "Selecione um paciente válido.");
         if (!ModelState.IsValid) { await CarregarEtapa2(medicoId.Value); return View(consulta); }
         context.Consultas.Add(consulta);
@@ -76,7 +78,27 @@ public class ConsultasController(ClinicaContext context) : Controller
 
     private async Task CarregarEtapa2(int medicoId)
     {
+        ViewBag.MedicoId = medicoId;
         ViewBag.MedicoNome = (await context.Medicos.FindAsync(medicoId))?.Nome;
         ViewBag.Pacientes = new SelectList(await context.Pacientes.OrderBy(p => p.Nome).ToListAsync(), "Id", "Nome");
+    }
+
+    [HttpGet]
+    public async Task<JsonResult> MedicosPorEspecialidade(int especialidadeId)
+    {
+        var medicos = await context.Medicos.Where(m => m.EspecialidadeId == especialidadeId)
+            .OrderBy(m => m.Nome).Select(m => new { id = m.Id, nome = m.Nome, crm = m.Crm }).ToListAsync();
+        return Json(medicos);
+    }
+
+    [HttpGet]
+    public async Task<JsonResult> HorariosDisponiveis(int medicoId, DateTime data)
+    {
+        var ocupados = await context.Consultas.Where(c => c.MedicoId == medicoId && c.Data == data.Date)
+            .Select(c => c.Horario).ToListAsync();
+        var livres = new List<string>();
+        for (var hora = TimeSpan.FromHours(7); hora < TimeSpan.FromHours(19); hora += TimeSpan.FromMinutes(30))
+            if (!ocupados.Contains(hora)) livres.Add(hora.ToString(@"hh\:mm"));
+        return Json(livres);
     }
 }

@@ -32,3 +32,6 @@ body {
 .erro-campo { color: #C84B31; font-size: 0.9rem; display: block; }
 .erro-resumo { color: #C84B31; border-left: 4px solid #C84B31; padding-left: 12px; }
 .alerta-sucesso { background: #EAF5F1; border-left: 4px solid #2E9E7E; color: #0B6E75; padding: 10px 16px; border-radius: 0 6px 6px 0; }
+.grade-horarios { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+.grade-horarios .horario { background: #EAF5F1; border: 1.5px solid #2E9E7E; color: #0B6E75; border-radius: 6px; padding: 8px 16px; cursor: pointer; }
+.grade-horarios .horario.selecionado { background: #0B6E75; color: #fff; }

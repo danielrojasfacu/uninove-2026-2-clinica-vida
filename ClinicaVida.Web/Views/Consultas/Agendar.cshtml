@@ -2,10 +2,11 @@
 <h1>Agendar consulta</h1><p>Etapa 1 de 2: especialidade, médico e unidade.</p>
 @if (TempData["Aviso"] != null) { <p class="alerta-aviso">@TempData["Aviso"]</p> }
 <label for="especialidadeId">Especialidade</label>
-<select id="especialidadeId" asp-items="ViewBag.Especialidades" onchange="location.href='/Consultas/Agendar?especialidadeId='+this.value"><option value="">Todas as especialidades</option></select>
+<select id="especialidadeId" asp-items="ViewBag.Especialidades"><option value="">Selecione a especialidade</option></select>
 <form asp-action="Agendar" method="post">
-    <input type="hidden" name="especialidadeId" value="@Context.Request.Query["especialidadeId"]" />
+    <input type="hidden" id="especialidadeEscolhida" name="especialidadeId" value="@Context.Request.Query["especialidadeId"]" />
     <label for="medicoId">Médico</label><select id="medicoId" name="medicoId" asp-items="ViewBag.Medicos"><option value="">Selecione o médico</option></select>
     <label for="unidade">Unidade da clínica</label><select id="unidade" name="unidade" asp-items="ViewBag.Unidades"></select>
     <button type="submit">Continuar para data e horário</button>
 </form>
+@section Scripts { <script src="~/js/agendamento-ajax.js" defer></script> }
