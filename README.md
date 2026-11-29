@@ -1,10 +1,14 @@
 # Clínica Vida+
 
 Sistema de agendamento de consultas médicas, construído ao longo do semestre da
-disciplina Desenvolvimento Web, na Uninove. Este é o repositório-esqueleto: o
-aluno faz um fork deste projeto na Aula 01 e o evolui, aula após aula, até a
-aplicação completa entregue na Aula 20. O enunciado completo do case está em
+disciplina Desenvolvimento Web, na Uninove. A aplicação reúne cadastro de
+pacientes, agendamento, agenda, autenticação por perfil e API de consultas,
+usando ASP.NET Core MVC, Entity Framework Core e MySQL. O enunciado do case está em
 [`docs/CASE.md`](docs/CASE.md).
+
+Aplicação publicada: https://probable-waddle-775j6rxjvjjp2rqgj-8080.app.github.dev
+
+A URL responde enquanto o Codespace e os contêineres estiverem em execução.
 
 ## Identificação
 
