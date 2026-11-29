@@ -1,9 +1,11 @@
 using ClinicaVida.Web.Models;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 
 namespace ClinicaVida.Web.Data;
 
-public class ClinicaContext(DbContextOptions<ClinicaContext> options) : DbContext(options)
+public class ClinicaContext(DbContextOptions<ClinicaContext> options) : IdentityDbContext<IdentityUser>(options)
 {
     public DbSet<Paciente> Pacientes => Set<Paciente>();
     public DbSet<Medico> Medicos => Set<Medico>();
@@ -12,6 +14,7 @@ public class ClinicaContext(DbContextOptions<ClinicaContext> options) : DbContex
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        base.OnModelCreating(modelBuilder);
         modelBuilder.Entity<Especialidade>().HasData(
             new Especialidade { Id = 1, Nome = "Clínica Geral", Descricao = "Rotina e encaminhamentos" },
             new Especialidade { Id = 2, Nome = "Cardiologia", Descricao = "Coração e circulação" },

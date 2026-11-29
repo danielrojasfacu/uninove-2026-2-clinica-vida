@@ -1,5 +1,6 @@
 using ClinicaVida.Web.Data;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Identity;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -16,8 +17,25 @@ builder.Services.AddSession(options =>
 var conexao = builder.Configuration.GetConnectionString("DefaultConnection");
 builder.Services.AddDbContext<ClinicaContext>(opcoes =>
     opcoes.UseMySql(conexao, new MySqlServerVersion(new Version(8, 4, 0))));
+builder.Services.AddIdentity<IdentityUser, IdentityRole>(options =>
+{
+    options.Password.RequiredLength = 8;
+    options.Password.RequireNonAlphanumeric = false;
+    options.User.RequireUniqueEmail = true;
+}).AddEntityFrameworkStores<ClinicaContext>().AddDefaultTokenProviders();
+builder.Services.ConfigureApplicationCookie(options =>
+{
+    options.LoginPath = "/Conta/Login";
+    options.AccessDeniedPath = "/Conta/AcessoNegado";
+    options.ExpireTimeSpan = TimeSpan.FromHours(2);
+});
 
 var app = builder.Build();
+
+using (var escopo = app.Services.CreateScope())
+{
+    await SeedIdentity.CriarPerfisEUsuarioInicialAsync(escopo.ServiceProvider);
+}
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
@@ -31,6 +49,7 @@ app.UseHttpsRedirection();
 app.UseRouting();
 app.UseSession();
 
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapStaticAssets();

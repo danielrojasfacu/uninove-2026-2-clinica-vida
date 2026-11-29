@@ -2,9 +2,11 @@ using ClinicaVida.Web.Data;
 using ClinicaVida.Web.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authorization;
 
 namespace ClinicaVida.Web.Controllers;
 
+[Authorize(Roles = "Recepcao")]
 public class PacientesController : Controller
 {
     private readonly ClinicaContext _context;

@@ -3,15 +3,22 @@ using ClinicaVida.Web.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authorization;
 
 namespace ClinicaVida.Web.Controllers;
 
+[Authorize(Roles = "Recepcao")]
 public class ConsultasController(ClinicaContext context) : Controller
 {
     private const string ChaveEspecialidade = "AgendamentoEspecialidadeId";
     private const string ChaveMedico = "AgendamentoMedicoId";
     private const string CookieUnidade = "unidade-preferida";
     private static readonly string[] Unidades = ["Tatuapé", "Santana", "Vila Mariana"];
+
+    public async Task<IActionResult> Index() => View(await context.Consultas.Include(c => c.Paciente).Include(c => c.Medico).OrderBy(c => c.Data).ToListAsync());
+
+    [AllowAnonymous]
+    public IActionResult Solicitar() => View();
 
     [HttpGet]
     public async Task<IActionResult> Agendar(int? especialidadeId)

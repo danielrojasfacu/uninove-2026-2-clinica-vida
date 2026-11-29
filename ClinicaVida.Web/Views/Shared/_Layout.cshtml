@@ -30,6 +30,12 @@
                             <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
                         </li>
                     </ul>
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        @if (User.IsInRole("Recepcao")) { <a asp-controller="Pacientes" asp-action="Index">Pacientes</a> <a asp-controller="Consultas" asp-action="Index">Agenda</a> }
+                        <form asp-controller="Conta" asp-action="Logout" method="post"><button type="submit">Sair, @User.Identity.Name</button></form>
+                    }
+                    else { <a asp-controller="Conta" asp-action="Login">Entrar</a> }
                 </div>
             </div>
         </nav>

@@ -1,0 +1,4 @@
+@model IEnumerable<Consulta>
+<h1>Agenda</h1>
+<p><a asp-action="Agendar">Agendar consulta</a></p>
+<ul>@foreach (var consulta in Model) { <li>@consulta.Data.ToString("dd/MM/yyyy") @consulta.Horario — @consulta.Paciente?.Nome — @consulta.Medico?.Nome</li> }</ul>
