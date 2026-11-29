@@ -1,0 +1,3 @@
+@model Medico
+<h1>Excluir médico</h1><p>Confirme a exclusão de @Model.Nome, CRM @Model.Crm.</p>
+<form asp-action="Delete" method="post"><button class="btn btn-danger" type="submit">Confirmar exclusão</button> <a asp-action="Details" asp-route-id="@Model.Id">Cancelar</a></form>
