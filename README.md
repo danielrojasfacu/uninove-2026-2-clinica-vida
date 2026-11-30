@@ -1,10 +1,30 @@
-# Clínica Vida+
 
-Sistema de agendamento de consultas médicas, construído ao longo do semestre da
-disciplina Desenvolvimento Web, na Uninove. Este é o repositório-esqueleto: o
-aluno faz um fork deste projeto na Aula 01 e o evolui, aula após aula, até a
-aplicação completa entregue na Aula 20. O enunciado completo do case está em
-[`docs/CASE.md`](docs/CASE.md).
+
+## Publicação
+
+Aplicação publicada: https://probable-waddle-775j6rxjvjjp2rqgj-8080.app.github.dev
+
+Para executar com Docker, crie um arquivo `.env` local com as variáveis
+`MYSQL_ROOT_PASSWORD`, `MYSQL_PASSWORD`, `CONNECTION_STRING` e
+`SEED_RECEPCAO_SENHA`. A connection string deve usar `server=db`, banco
+`clinicavida`, usuário `clinica` e a mesma senha de `MYSQL_PASSWORD`.
+Execute `docker compose up --build`. Para Codespaces, abra a branch de deploy,
+crie o `.env` no ambiente, inicie o Compose e torne a porta 8080 pública.
+A URL só responde enquanto o Codespace e os contêineres estão ativos.
+
+- [x] Imagens compiladas e serviços web e banco iniciados.
+- [ ] Porta 8080 pública e página inicial acessível sem login do GitHub.
+- [ ] Login, validação de CPF, agendamento e API verificados na URL pública.
+- [x] Banco com dados fictícios de demonstração.
+
+## Usuários de demonstração
+
+| Perfil | Usuário |
+| --- | --- |
+| Recepção | `recepcao@clinicavida.local` |
+| Médico | `medico@clinicavida.local` |
+
+As senhas de demonstração são configuradas fora do repositório no `.env` do Codespace.
 
 ## Identificação
 
@@ -31,36 +51,29 @@ na pasta `ClinicaVida.Web`. Com o MySQL em execução, aplique as migrations com
 
 Os endpoints exigem autenticação. Sem cookie válido, retornam 401.
 
-| Verbo | Rota | Operação | Sucesso |
-| --- | --- | --- | --- |
-| GET | `/api/consultas` | Lista a agenda, com filtros `data` e `medicoId` | 200 |
-| GET | `/api/consultas/{id}` | Exibe uma consulta | 200 |
-| POST | `/api/consultas` | Agenda uma consulta | 201 e Location |
-| PUT | `/api/consultas/{id}` | Altera uma consulta | 204 |
-| DELETE | `/api/consultas/{id}` | Cancela uma consulta | 204 |
+| Verbo | Rota | Operação | Sucesso | Outras falhas |
+| --- | --- | --- | --- | --- |
+| GET | `/api/consultas` | Lista a agenda, com filtros `data` e `medicoId` | 200 | 400 |
+| GET | `/api/consultas/{id}` | Exibe uma consulta | 200 | 404 |
+| POST | `/api/consultas` | Agenda uma consulta | 201 e `Location` | 400, 409 |
+| PUT | `/api/consultas/{id}` | Altera uma consulta | 204 | 400, 404, 409 |
+| DELETE | `/api/consultas/{id}` | Remove uma consulta | 204 | 404 |
 
-## Publicação
+Para testar com REST Client, abra `ClinicaVida.Web/ClinicaVida.http`. Ajuste
+`host` para a URL HTTPS informada por `dotnet run --launch-profile https`,
+selecione IDs de paciente e médico que existam no banco e informe o cookie
+da sua sessão apenas na cópia local. Execute a requisição `criarConsulta`
+antes das chamadas de consulta, alteração e exclusão do item. Essas três
+chamadas usam o cabeçalho `Location` da criação.
 
-Aplicação publicada: https://probable-waddle-775j6rxjvjjp2rqgj-8080.app.github.dev
+## Aula 18 — Interface responsiva
 
-Para executar com Docker, crie um arquivo `.env` local com as variáveis
-`MYSQL_ROOT_PASSWORD`, `MYSQL_PASSWORD`, `CONNECTION_STRING` e
-`SEED_RECEPCAO_SENHA`. A connection string deve usar `server=db`, banco
-`clinicavida`, usuário `clinica` e a mesma senha de `MYSQL_PASSWORD`.
-Execute `docker compose up --build`. Para Codespaces, abra a branch de deploy,
-crie o `.env` no ambiente, inicie o Compose e torne a porta 8080 pública.
-A URL só responde enquanto o Codespace e os contêineres estão ativos.
+As capturas usam o mesmo cadastro fictício e a mesma largura de tela.
+Veja a tela de pacientes [antes](docs/aula18/pacientes-antes.png) e
+[depois](docs/aula18/pacientes-depois.png) da atualização do layout.
 
-- [x] Imagens compiladas e serviços web e banco iniciados.
-- [x] Porta 8080 pública e página inicial acessível sem login do GitHub.
-- [x] Login, validação de CPF, agendamento e API verificados na URL pública.
-- [x] Banco com dados fictícios de demonstração.
+No Chrome, a grade do corpo clínico apresentou uma coluna a 360 px, duas a
+768 px e três a 1280 px. As telas do laboratório foram conferidas nessas
+larguras, incluindo o menu móvel, o formulário de pacientes e as duas
+etapas do agendamento.
 
-## Usuários de demonstração
-
-| Perfil | Usuário |
-| --- | --- |
-| Recepção | `recepcao@clinicavida.local` |
-| Médico | `medico@clinicavida.local` |
-
-As senhas de demonstração são configuradas fora do repositório no `.env` do Codespace.
