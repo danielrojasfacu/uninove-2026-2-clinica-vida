@@ -45,3 +45,14 @@ selecione IDs de paciente e médico que existam no banco e informe o cookie
 da sua sessão apenas na cópia local. Execute a requisição `criarConsulta`
 antes das chamadas de consulta, alteração e exclusão do item. Essas três
 chamadas usam o cabeçalho `Location` da criação.
+
+## Aula 18 — Interface responsiva
+
+As capturas usam o mesmo cadastro fictício e a mesma largura de tela.
+Veja a tela de pacientes [antes](docs/aula18/pacientes-antes.png) e
+[depois](docs/aula18/pacientes-depois.png) da atualização do layout.
+
+No Chrome, a grade do corpo clínico apresentou uma coluna a 360 px, duas a
+768 px e três a 1280 px. As telas do laboratório foram conferidas nessas
+larguras, incluindo o menu móvel, o formulário de pacientes e as duas
+etapas do agendamento.
