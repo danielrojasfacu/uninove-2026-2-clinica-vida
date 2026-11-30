@@ -22,10 +22,31 @@ em JSON para clientes autenticados.
 ## Decisão técnica — 1 minuto
 
 O índice único de médico, data e horário protege a agenda contra reservas
-duplicadas no banco. O servidor também verifica a disponibilidade e informa o
+duplicadas no banco. A interface lista horários livres, mas duas requisições podem escolher o mesmo horário antes da gravação. O índice resolve esse conflito no banco e o servidor informa o
 conflito ao usuário.
 
 ## Próximo passo — 20 segundos
 
 Evoluir o acesso de sistemas parceiros para autenticação por token e ampliar
 os testes automatizados das regras de agendamento.
+
+## Preparação para a demonstração
+
+Abra o Codespace da branch de publicação e confira os serviços com
+`docker compose ps`. Na aba **Ports**, verifique se a porta 8080 está pública.
+Abra o link em janela anônima. Se aparecer o aviso do GitHub Codespaces,
+clique em **Continue** e entre na aplicação com a conta de demonstração da
+recepção. Use um paciente fictício, escolha um horário livre e consulte a
+agenda na mesma data do agendamento.
+
+## Texto para o Classroom
+
+Repositório — https://github.com/danielrojasfacu/uninove-2026-2-clinica-vida
+
+Aplicação publicada — https://probable-waddle-775j6rxjvjjp2rqgj-8080.app.github.dev
+
+Funcionalidade demonstrada: agendamento de uma consulta pela recepção, da
+escolha de especialidade, médico e horário até a confirmação e a conferência
+na agenda.
+
+Publique o texto após a apresentação e com o Codespace em execução.

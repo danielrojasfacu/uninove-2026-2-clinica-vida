@@ -81,3 +81,6 @@ No Chrome, a grade do corpo clínico apresentou uma coluna a 360 px, duas a
 larguras, incluindo o menu móvel, o formulário de pacientes e as duas
 etapas do agendamento.
 
+## Aula 20 — Apresentação
+
+O [roteiro de cinco minutos](docs/apresentacao.md) inclui o passo a passo da demonstração e o texto da entrega no Classroom.
