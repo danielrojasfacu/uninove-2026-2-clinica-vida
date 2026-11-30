@@ -18,7 +18,8 @@ public class PacientesController : Controller
         var paciente = await _context.Pacientes.FirstOrDefaultAsync(p => p.Id == id);
         return paciente is null ? NotFound() : View(paciente);
     }
-    public async Task<IActionResult> Historico(int? id)
+    [ActionName("Historico")]
+    public async Task<IActionResult> History(int? id)
     {
         var paciente = await _context.Pacientes.Include(p => p.Consultas.OrderByDescending(c => c.Data).ThenByDescending(c => c.Horario)).ThenInclude(c => c.Medico).AsNoTracking().FirstOrDefaultAsync(p => p.Id == id);
         return paciente is null ? NotFound() : View(paciente);

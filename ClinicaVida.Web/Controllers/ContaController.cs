@@ -19,9 +19,11 @@ public class ContaController(SignInManager<IdentityUser> signIn, UserManager<Ide
         return View(modelo);
     }
     [HttpGet]
-    public IActionResult Registrar() => View();
+    [ActionName("Registrar")]
+    public IActionResult Register() => View();
     [HttpPost, ValidateAntiForgeryToken]
-    public async Task<IActionResult> Registrar(RegistroViewModel modelo)
+    [ActionName("Registrar")]
+    public async Task<IActionResult> Register(RegistroViewModel modelo)
     {
         if (!ModelState.IsValid) return View(modelo);
         var usuario = new IdentityUser { UserName = modelo.Email, Email = modelo.Email };
@@ -33,5 +35,6 @@ public class ContaController(SignInManager<IdentityUser> signIn, UserManager<Ide
     [HttpPost, Authorize, ValidateAntiForgeryToken]
     public async Task<IActionResult> Logout() { await signIn.SignOutAsync(); return RedirectToAction("Index", "Home"); }
     [HttpGet]
-    public IActionResult AcessoNegado() => View();
+    [ActionName("AcessoNegado")]
+    public IActionResult AccessDenied() => View();
 }

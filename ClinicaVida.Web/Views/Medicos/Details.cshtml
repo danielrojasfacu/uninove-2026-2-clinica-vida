@@ -3,4 +3,4 @@
 <p>CRM: @Model.Crm</p>
 <p>Especialidade: @(Model.Especialidade?.Nome ?? "não informada")</p>
 <p><a href="/Medicos">Voltar para o corpo clínico</a></p>
-@if (User.IsInRole("Recepcao")) { <a asp-action="Delete" asp-route-id="@Model.Id">Excluir médico</a> }
+@if (User.IsInRole("Recepcao")) { <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Editar médico</a> <a asp-action="Delete" asp-route-id="@Model.Id">Excluir médico</a> }
