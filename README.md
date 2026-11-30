@@ -12,14 +12,17 @@ Para executar com Docker, crie um arquivo `.env` local com as variáveis
 `MYSQL_ROOT_PASSWORD`, `MYSQL_PASSWORD`, `CONNECTION_STRING` e
 `SEED_RECEPCAO_SENHA`. A connection string deve usar `server=db`, banco
 `clinicavida`, usuário `clinica` e a mesma senha de `MYSQL_PASSWORD`.
-Execute `docker compose up -d --build` e abra http://localhost:8080. A aplicação aplica as migrations ao iniciar. Para Codespaces, abra a branch de deploy,
+Execute docker compose up -d --build e abra http://localhost:8080.
+A aplicação aplica as migrations ao iniciar. Para Codespaces, abra a branch de deploy,
 crie o `.env` no ambiente, inicie o Compose e torne a porta 8080 pública.
 A URL só responde enquanto o Codespace e os contêineres estão ativos.
+Em uma janela anônima, clique em **Continue** se o Codespaces mostrar o aviso
+de acesso à porta pública. Em seguida, use o login da aplicação.
 
 - [x] Imagens compiladas e serviços web e banco iniciados.
-- [ ] Porta 8080 pública e página inicial acessível sem login do GitHub.
-- [ ] Login, validação de CPF, agendamento e API verificados na URL pública.
-- [x] Banco com dados fictícios de demonstração.
+- [x] Porta 8080 pública e página inicial acessível sem login do GitHub.
+- [x] Fluxo de login, validação de CPF, agendamento e API verificado com requisições HTTPS à URL pública.
+- [x] Banco com 4 especialidades, 4 médicos, 5 pacientes e 8 consultas fictícias. Os dados foram preservados após recriar os contêineres.
 
 ## Usuários de demonstração
 
