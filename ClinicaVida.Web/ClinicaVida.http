@@ -1,41 +1,49 @@
-@host = http://localhost:5144
+@host = https://localhost:7209
 @cookie = .AspNetCore.Identity.Application=COLE_AQUI
+@pacienteId = 1
+@medicoId = 1
 
 ### Lista
 GET {{host}}/api/consultas
+Accept: application/json
 Cookie: {{cookie}}
 
+### Criar uma consulta de teste
+# @name criarConsulta
+POST {{host}}/api/consultas
+Content-Type: application/json
+Cookie: {{cookie}}
+
+{"pacienteId":{{pacienteId}},"medicoId":{{medicoId}},"data":"2027-01-01","horario":"14:30"}
+
 ### Filtros
-GET {{host}}/api/consultas?data=2027-01-01&medicoId=1
+GET {{host}}/api/consultas?data=2027-01-01&medicoId={{medicoId}}
+Cookie: {{cookie}}
+
+### Consultar o item criado
+GET {{criarConsulta.response.headers.Location}}
 Cookie: {{cookie}}
 
 ### Item inexistente
 GET {{host}}/api/consultas/9999
 Cookie: {{cookie}}
 
-### Criar
+### Corpo inválido, sem médico
 POST {{host}}/api/consultas
 Content-Type: application/json
 Cookie: {{cookie}}
 
-{"pacienteId":1,"medicoId":1,"data":"2027-01-01","horario":"14:30"}
+{"pacienteId":{{pacienteId}},"data":"2027-01-01","horario":"14:30"}
 
-### Corpo inválido
-POST {{host}}/api/consultas
+### Alterar somente a consulta de teste
+PUT {{criarConsulta.response.headers.Location}}
 Content-Type: application/json
 Cookie: {{cookie}}
 
-{"pacienteId":1,"horario":"14:30"}
+{"pacienteId":{{pacienteId}},"medicoId":{{medicoId}},"data":"2027-01-02","horario":"09:00"}
 
-### Alterar
-PUT {{host}}/api/consultas/1
-Content-Type: application/json
-Cookie: {{cookie}}
-
-{"pacienteId":1,"medicoId":1,"data":"2027-01-02","horario":"09:00"}
-
-### Excluir
-DELETE {{host}}/api/consultas/1
+### Excluir somente a consulta de teste
+DELETE {{criarConsulta.response.headers.Location}}
 Cookie: {{cookie}}
 
 ### Sem autenticação

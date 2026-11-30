@@ -21,6 +21,15 @@ public class HomeController : Controller
         return View();
     }
 
+    public IActionResult PaginaNaoEncontrada()
+    {
+        if (Request.Path.StartsWithSegments("/api"))
+            return NotFound();
+
+        Response.StatusCode = StatusCodes.Status404NotFound;
+        return View();
+    }
+
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
     public IActionResult Error()
     {
