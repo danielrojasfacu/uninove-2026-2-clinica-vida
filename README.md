@@ -31,10 +31,17 @@ na pasta `ClinicaVida.Web`. Com o MySQL em execução, aplique as migrations com
 
 Os endpoints exigem autenticação. Sem cookie válido, retornam 401.
 
-| Verbo | Rota | Operação | Sucesso |
-| --- | --- | --- | --- |
-| GET | `/api/consultas` | Lista a agenda, com filtros `data` e `medicoId` | 200 |
-| GET | `/api/consultas/{id}` | Exibe uma consulta | 200 |
-| POST | `/api/consultas` | Agenda uma consulta | 201 e Location |
-| PUT | `/api/consultas/{id}` | Altera uma consulta | 204 |
-| DELETE | `/api/consultas/{id}` | Cancela uma consulta | 204 |
+| Verbo | Rota | Operação | Sucesso | Outras falhas |
+| --- | --- | --- | --- | --- |
+| GET | `/api/consultas` | Lista a agenda, com filtros `data` e `medicoId` | 200 | 400 |
+| GET | `/api/consultas/{id}` | Exibe uma consulta | 200 | 404 |
+| POST | `/api/consultas` | Agenda uma consulta | 201 e `Location` | 400 |
+| PUT | `/api/consultas/{id}` | Altera uma consulta | 204 | 400, 404 |
+| DELETE | `/api/consultas/{id}` | Remove uma consulta | 204 | 404 |
+
+Para testar com REST Client, abra `ClinicaVida.Web/ClinicaVida.http`. Ajuste
+`host` para a URL HTTPS informada por `dotnet run --launch-profile https`,
+selecione IDs de paciente e médico que existam no banco e informe o cookie
+da sua sessão apenas na cópia local. Execute a requisição `criarConsulta`
+antes das chamadas de consulta, alteração e exclusão do item. Essas três
+chamadas usam o cabeçalho `Location` da criação.
