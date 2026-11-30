@@ -91,4 +91,9 @@ app.MapControllerRoute(
     .WithStaticAssets();
 
 
+if (!app.Environment.IsDevelopment())
+{
+    app.MapFallbackToController("PaginaNaoEncontrada", "Home");
+}
+
 app.Run();
