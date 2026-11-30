@@ -29,7 +29,16 @@ Address:  4.228.31.150
 
 ## Evidência do HTTP
 
-Requisições realizadas com curl para github.com em 28/11/2026. Estes registros foram obtidos pelo terminal e precisam ser conferidos na aba Network do navegador conforme o enunciado.
+Requisições observadas na aba Network do Chrome em 28/11/2026:
+
+| Método | Recurso | Status |
+| --- | --- | --- |
+| GET | `https://github.com/dashboard` | 200 |
+| GET | `https://github.githubassets.com/assets/react-is-e0b593954b4706d8.js` | 200 (cache de memória) |
+| GET | `https://github.githubassets.com/assets/dark-534def0b30583f22.css` | 200 (cache de disco) |
+| GET | `https://github.com/github-copilot/chat/repositories_search?limit=10` | 304 Not Modified |
+
+Consultas adicionais feitas com curl para github.com na mesma data:
 
 | Método | Recurso | Status |
 | --- | --- | --- |
