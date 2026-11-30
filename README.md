@@ -35,8 +35,8 @@ Os endpoints exigem autenticação. Sem cookie válido, retornam 401.
 | --- | --- | --- | --- | --- |
 | GET | `/api/consultas` | Lista a agenda, com filtros `data` e `medicoId` | 200 | 400 |
 | GET | `/api/consultas/{id}` | Exibe uma consulta | 200 | 404 |
-| POST | `/api/consultas` | Agenda uma consulta | 201 e `Location` | 400 |
-| PUT | `/api/consultas/{id}` | Altera uma consulta | 204 | 400, 404 |
+| POST | `/api/consultas` | Agenda uma consulta | 201 e `Location` | 400, 409 |
+| PUT | `/api/consultas/{id}` | Altera uma consulta | 204 | 400, 404, 409 |
 | DELETE | `/api/consultas/{id}` | Remove uma consulta | 204 | 404 |
 
 Para testar com REST Client, abra `ClinicaVida.Web/ClinicaVida.http`. Ajuste
