@@ -1,6 +1,8 @@
 @model IEnumerable<Medico>
 @{ ViewData["Title"] = "Corpo clínico"; }
 <h2>Corpo clínico da Clínica Vida+</h2>
+@if (TempData["Sucesso"] is string sucesso) { <p class="alerta-sucesso">@sucesso</p> }
+@if (TempData["Erro"] is string erro) { <p role="alert">@erro</p> }
 <form method="get">
     <label for="especialidadeId">Especialidade</label>
     <select id="especialidadeId" name="especialidadeId">
