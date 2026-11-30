@@ -21,7 +21,7 @@ de acesso à porta pública. Em seguida, use o login da aplicação.
 
 - [x] Imagens compiladas e serviços web e banco iniciados.
 - [x] Porta 8080 pública e página inicial acessível sem login do GitHub.
-- [x] Fluxo de login, validação de CPF, agendamento e API verificado com requisições HTTPS à URL pública.
+- [x] Login, validação de CPF, cadastro, agendamento e API validados no Chromium pela URL pública. O login e a API passaram em cinco sessões anônimas independentes.
 - [x] Banco com 4 especialidades, 4 médicos, 5 pacientes e 8 consultas fictícias. Os dados foram preservados após recriar os contêineres.
 
 ## Usuários de demonstração
