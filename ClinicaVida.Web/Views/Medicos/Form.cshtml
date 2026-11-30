@@ -1,0 +1,33 @@
+@model Medico
+@{
+    var action = Model.Id == 0 ? "Create" : "Edit";
+    ViewData["Title"] = Model.Id == 0 ? "Cadastrar médico" : "Editar médico";
+}
+<h1>@ViewData["Title"]</h1>
+<form asp-action="@action" asp-route-id="@(Model.Id == 0 ? (int?)null : Model.Id)" method="post">
+    <div asp-validation-summary="ModelOnly"></div>
+    <div class="row g-3">
+        <div class="col-12 col-md-6">
+            <label asp-for="Nome" class="form-label"></label>
+            <input asp-for="Nome" class="form-control" />
+            <span asp-validation-for="Nome"></span>
+        </div>
+        <div class="col-12 col-md-6">
+            <label asp-for="Crm" class="form-label">CRM</label>
+            <input asp-for="Crm" class="form-control" />
+            <span asp-validation-for="Crm"></span>
+        </div>
+        <div class="col-12 col-md-6">
+            <label asp-for="EspecialidadeId" class="form-label">Especialidade</label>
+            <select asp-for="EspecialidadeId" asp-items="ViewBag.Especialidades" class="form-select">
+                <option value="">Selecione</option>
+            </select>
+            <span asp-validation-for="EspecialidadeId"></span>
+        </div>
+    </div>
+    <button type="submit" class="btn btn-primary mt-3">Salvar</button>
+    <a asp-action="Index">Cancelar</a>
+</form>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

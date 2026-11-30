@@ -11,7 +11,8 @@ public class HomeController : Controller
         return View();
     }
 
-    public IActionResult Sobre()
+    [ActionName("Sobre")]
+    public IActionResult About()
     {
         return View();
     }
@@ -21,7 +22,8 @@ public class HomeController : Controller
         return View();
     }
 
-    public IActionResult PaginaNaoEncontrada()
+    [ActionName("PaginaNaoEncontrada")]
+    public IActionResult NotFoundPage()
     {
         if (Request.Path.StartsWithSegments("/api"))
             return NotFound();

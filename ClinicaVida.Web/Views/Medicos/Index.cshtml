@@ -1,6 +1,7 @@
 @model IEnumerable<Medico>
 @{ ViewData["Title"] = "Corpo clínico"; }
 <h2>Corpo clínico da Clínica Vida+</h2>
+@if (User.IsInRole("Recepcao")) { <p><a asp-action="Create" class="btn btn-primary">Novo médico</a></p> }
 <form method="get">
     <label for="especialidadeId">Especialidade</label>
     <select id="especialidadeId" name="especialidadeId">
