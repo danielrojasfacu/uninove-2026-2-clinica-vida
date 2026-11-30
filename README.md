@@ -1,4 +1,8 @@
+# Clínica Vida+
 
+Aplicação de agendamento para uma clínica multiespecialidades. O sistema
+reúne cadastro de pacientes, agenda da recepção, histórico e API de
+consultas, com ASP.NET Core MVC, Entity Framework Core e MySQL.
 
 ## Publicação
 
@@ -8,7 +12,7 @@ Para executar com Docker, crie um arquivo `.env` local com as variáveis
 `MYSQL_ROOT_PASSWORD`, `MYSQL_PASSWORD`, `CONNECTION_STRING` e
 `SEED_RECEPCAO_SENHA`. A connection string deve usar `server=db`, banco
 `clinicavida`, usuário `clinica` e a mesma senha de `MYSQL_PASSWORD`.
-Execute `docker compose up --build`. Para Codespaces, abra a branch de deploy,
+Execute `docker compose up -d --build` e abra http://localhost:8080. A aplicação aplica as migrations ao iniciar. Para Codespaces, abra a branch de deploy,
 crie o `.env` no ambiente, inicie o Compose e torne a porta 8080 pública.
 A URL só responde enquanto o Codespace e os contêineres estão ativos.
 
